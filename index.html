@@ -213,6 +213,79 @@ body {
   color: var(--label);
   line-height: 1.5;
 }
+
+.route-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.15s;
+}
+
+.route-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.route-card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--label);
+  margin-bottom: 8px;
+}
+
+.route-card-total {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1;
+}
+
+.route-card-total span {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--brown-mid);
+}
+
+.route-card-breakdown {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--label);
+  line-height: 1.7;
+}
+
+.winner-strip {
+  margin-top: 16px;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: none;
+}
+
+.winner-strip.terracotta {
+  background: #fdf0ea;
+  border: 1px solid #e8b49a;
+  color: var(--terracotta);
+}
+
+.winner-strip.green {
+  background: #eaf4ec;
+  border: 1px solid #9dcba6;
+  color: var(--green);
+}
+
+.winner-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 3px;
+}
   </style>
 </head>
 <body>
@@ -284,7 +357,27 @@ body {
       </div>
 
       <div class="results-col">
-        <!-- results go here -->
+        <p class="section-label">Cost Comparison</p>
+
+<div class="route-card">
+  <div class="route-card-title">Direct Ferry</div>
+  <div class="route-card-total" id="result-spain">
+    <span>Enter ferry cost →</span>
+  </div>
+</div>
+
+<div class="route-card">
+  <div class="route-card-title">Ferry + Drive</div>
+  <div class="route-card-total" id="result-drive">
+    <span>Enter details →</span>
+  </div>
+  <div class="route-card-breakdown" id="result-breakdown"></div>
+</div>
+
+<div class="winner-strip" id="winner-strip">
+  <span class="winner-label">Verdict</span>
+  <span id="winner-text"></span>
+</div>
       </div>
 
     </div>
