@@ -301,6 +301,12 @@ body {
 }
 
 .input-row input[type=number] { -moz-appearance: textfield; }
+
+@media (max-width: 480px) {
+  .calc-subtitle { display: none; }
+  .calc-header { padding: 18px var(--pad-x); }
+  .inputs-col, .results-col { padding: 18px var(--pad-x); }
+}
   </style>
 </head>
 <body>
