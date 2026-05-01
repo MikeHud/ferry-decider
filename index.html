@@ -288,6 +288,19 @@ body {
   display: block;
   margin-bottom: 3px;
 }
+
+.input-row:focus-within {
+  border-color: var(--brown-mid);
+  box-shadow: 0 0 0 3px rgba(107, 82, 64, 0.12);
+}
+
+.input-row input::-webkit-inner-spin-button,
+.input-row input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-row input[type=number] { -moz-appearance: textfield; }
   </style>
 </head>
 <body>
