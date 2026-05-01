@@ -99,6 +99,120 @@ body {
 .calc-footer a:hover {
   color: var(--brown-mid);
 }
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--label);
+  margin-bottom: 14px;
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--brown-mid);
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.input-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--brown);
+  width: 0;
+}
+
+.input-prefix, .input-suffix {
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: var(--label);
+  background: var(--card-bg);
+  border-left: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.input-prefix {
+  border-left: none;
+  border-right: 1px solid var(--border);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.toggle-row span {
+  font-size: 0.88rem;
+  color: var(--brown-mid);
+}
+
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+}
+
+.toggle input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle-slider { background: var(--terracotta); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+.assumptions-note {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--label);
+  line-height: 1.5;
+}
   </style>
 </head>
 <body>
@@ -114,7 +228,59 @@ body {
     <div class="calc-body">
 
       <div class="inputs-col">
-        <!-- inputs go here -->
+        <p class="section-label">Direct Ferry Route</p>
+
+<div class="input-group">
+  <label for="spain-ferry">UK → Spain ferry cost</label>
+  <div class="input-row">
+    <span class="input-prefix">£</span>
+    <input type="number" id="spain-ferry" placeholder="0" min="0" step="1" />
+  </div>
+</div>
+
+<hr class="divider" />
+
+<p class="section-label">Ferry + Drive Route</p>
+
+<div class="input-group">
+  <label for="france-ferry">UK → France ferry cost</label>
+  <div class="input-row">
+    <span class="input-prefix">£</span>
+    <input type="number" id="france-ferry" placeholder="0" min="0" step="1" />
+  </div>
+</div>
+
+<div class="input-group">
+  <label for="mpg">Van fuel economy</label>
+  <div class="input-row">
+    <input type="number" id="mpg" placeholder="30" min="1" step="1" />
+    <span class="input-suffix">MPG</span>
+  </div>
+</div>
+
+<div class="input-group">
+  <label for="diesel">Diesel price</label>
+  <div class="input-row">
+    <span class="input-prefix">£</span>
+    <input type="number" id="diesel" value="1.55" min="0.01" step="0.01" />
+    <span class="input-suffix">per litre</span>
+  </div>
+</div>
+
+<div class="input-group">
+  <div class="toggle-row">
+    <span>Use toll roads</span>
+    <label class="toggle">
+      <input type="checkbox" id="tolls" />
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+</div>
+
+<p class="assumptions-note">
+  Based on ~650 miles driving Calais → Spanish border.<br />
+  Toll roads estimated at £90.
+</p>
       </div>
 
       <div class="results-col">
