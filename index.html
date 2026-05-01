@@ -390,69 +390,71 @@ body {
 
   </main>
 <script>
-  const FRANCE_DRIVE_MILES = 650;
-  const LITRES_PER_GALLON = 4.546;
-  const TOLL_COST_GBP = 90;
+  (function () {
+    const FRANCE_DRIVE_MILES = 650;
+    const LITRES_PER_GALLON = 4.546;
+    const TOLL_COST_GBP = 90;
 
-  const ids = ['spain-ferry', 'france-ferry', 'mpg', 'diesel', 'tolls'];
-  ids.forEach(id => {
-    document.getElementById(id).addEventListener('input', calculate);
-  });
+    const ids = ['spain-ferry', 'france-ferry', 'mpg', 'diesel', 'tolls'];
+    ids.forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
 
-  function fmt(n) {
-    return '£' + n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  }
-
-  function calculate() {
-    const spainFerry = parseFloat(document.getElementById('spain-ferry').value) || 0;
-    const franceFerry = parseFloat(document.getElementById('france-ferry').value) || 0;
-    const mpg = parseFloat(document.getElementById('mpg').value) || 0;
-    const dieselPpl = parseFloat(document.getElementById('diesel').value) || 0;
-    const tolls = document.getElementById('tolls').checked;
-
-    const spainEl = document.getElementById('result-spain');
-    if (spainFerry > 0) {
-      spainEl.innerHTML = fmt(spainFerry);
-    } else {
-      spainEl.innerHTML = '<span>Enter ferry cost →</span>';
+    function fmt(n) {
+      return '£' + n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 
-    const driveEl = document.getElementById('result-drive');
-    const breakdownEl = document.getElementById('result-breakdown');
-    const canCalculateDrive = franceFerry > 0 && mpg > 0 && dieselPpl > 0;
+    function calculate() {
+      const spainFerry = parseFloat(document.getElementById('spain-ferry').value) || 0;
+      const franceFerry = parseFloat(document.getElementById('france-ferry').value) || 0;
+      const mpg = parseFloat(document.getElementById('mpg').value) || 0;
+      const dieselPpl = parseFloat(document.getElementById('diesel').value) || 0;
+      const tolls = document.getElementById('tolls').checked;
 
-    if (canCalculateDrive) {
-      const gallons = FRANCE_DRIVE_MILES / mpg;
-      const fuelCost = gallons * (dieselPpl * LITRES_PER_GALLON);
-      const tollCost = tolls ? TOLL_COST_GBP : 0;
-      const driveTotal = franceFerry + fuelCost + tollCost;
-
-      driveEl.innerHTML = fmt(driveTotal);
-
-      let breakdown = `${fmt(franceFerry)} ferry + ${fmt(fuelCost)} fuel`;
-      if (tolls) breakdown += ` + ${fmt(tollCost)} tolls`;
-      breakdownEl.textContent = breakdown;
-
-      const strip = document.getElementById('winner-strip');
-      const winnerText = document.getElementById('winner-text');
-
+      const spainEl = document.getElementById('result-spain');
       if (spainFerry > 0) {
-        const saving = Math.abs(spainFerry - driveTotal);
-        strip.className = spainFerry <= driveTotal ? 'winner-strip terracotta' : 'winner-strip green';
-        winnerText.textContent = spainFerry <= driveTotal
-          ? `Direct ferry saves you ${fmt(saving)}`
-          : `Ferry + drive saves you ${fmt(saving)}`;
+        spainEl.innerHTML = fmt(spainFerry);
       } else {
-        strip.className = 'winner-strip';
+        spainEl.innerHTML = '<span>Enter ferry cost →</span>';
       }
-    } else {
-      driveEl.innerHTML = '<span>Enter details →</span>';
-      breakdownEl.textContent = '';
-      document.getElementById('winner-strip').className = 'winner-strip';
-    }
-  }
 
-  calculate();
+      const driveEl = document.getElementById('result-drive');
+      const breakdownEl = document.getElementById('result-breakdown');
+      const canCalculateDrive = franceFerry > 0 && mpg > 0 && dieselPpl > 0;
+
+      if (canCalculateDrive) {
+        const gallons = FRANCE_DRIVE_MILES / mpg;
+        const fuelCost = gallons * (dieselPpl * LITRES_PER_GALLON);
+        const tollCost = tolls ? TOLL_COST_GBP : 0;
+        const driveTotal = franceFerry + fuelCost + tollCost;
+
+        driveEl.innerHTML = fmt(driveTotal);
+
+        let breakdown = `${fmt(franceFerry)} ferry + ${fmt(fuelCost)} fuel`;
+        if (tolls) breakdown += ` + ${fmt(tollCost)} tolls`;
+        breakdownEl.textContent = breakdown;
+
+        const strip = document.getElementById('winner-strip');
+        const winnerText = document.getElementById('winner-text');
+
+        if (spainFerry > 0) {
+          const saving = Math.abs(spainFerry - driveTotal);
+          strip.className = spainFerry <= driveTotal ? 'winner-strip terracotta' : 'winner-strip green';
+          winnerText.textContent = spainFerry <= driveTotal
+            ? `Direct ferry saves you ${fmt(saving)}`
+            : `Ferry + drive saves you ${fmt(saving)}`;
+        } else {
+          strip.className = 'winner-strip';
+        }
+      } else {
+        driveEl.innerHTML = '<span>Enter details →</span>';
+        breakdownEl.textContent = '';
+        document.getElementById('winner-strip').className = 'winner-strip';
+      }
+    }
+
+    calculate();
+  })();
 </script>
 </body>
 </html>
