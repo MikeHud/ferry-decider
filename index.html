@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ferry Decider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
   <style>
     :root {
   --cream: #f5f0e8;
-  --card-bg: #eee8da;
+  --card-bg: #ede6d6;
   --border: #d8cebc;
   --brown: #3d2f1e;
   --brown-mid: #6b5240;
@@ -24,8 +27,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: var(--cream);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #fff;
   color: var(--brown);
   padding: 16px;
   min-height: 100vh;
@@ -50,22 +53,24 @@ body {
 }
 
 .calc-title {
-  font-size: 1.7rem;
+  font-size: 1.9rem;
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.title-bold { font-weight: 800; }
+.title-bold { font-weight: 600; }
 .title-light { font-weight: 300; color: var(--brown-mid); }
 
 .calc-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--label);
   margin-left: auto;
+  font-weight: 300;
 }
 
 .calc-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 3fr;
 }
 
 .inputs-col {
@@ -75,6 +80,8 @@ body {
 
 .results-col {
   padding: var(--pad-y) var(--pad-x);
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 620px) {
@@ -86,9 +93,10 @@ body {
   border-top: 1px solid var(--border);
   padding: 14px var(--pad-x);
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--label);
   letter-spacing: 0.02em;
+  font-weight: 300;
 }
 
 .calc-footer a {
@@ -101,23 +109,23 @@ body {
 }
 
 .section-label {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--label);
   margin-bottom: 14px;
 }
 
 .input-group {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .input-group label {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.77rem;
   color: var(--brown-mid);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .input-row {
@@ -133,16 +141,17 @@ body {
   flex: 1;
   border: none;
   outline: none;
-  padding: 10px 12px;
-  font-size: 1rem;
+  padding: 9px 10px;
+  font-size: 0.93rem;
+  font-family: 'DM Sans', sans-serif;
   background: transparent;
   color: var(--brown);
   width: 0;
 }
 
 .input-prefix, .input-suffix {
-  padding: 10px 12px;
-  font-size: 0.9rem;
+  padding: 9px 9px;
+  font-size: 0.8rem;
   color: var(--label);
   background: var(--card-bg);
   border-left: 1px solid var(--border);
@@ -154,10 +163,21 @@ body {
   border-right: 1px solid var(--border);
 }
 
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field-pair .input-group {
+  margin-bottom: 0;
+}
+
 .divider {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 20px 0;
+  margin: 16px 0;
 }
 
 .toggle-row {
@@ -167,18 +187,19 @@ body {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 10px 14px;
+  padding: 9px 12px;
 }
 
 .toggle-row span {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: var(--brown-mid);
 }
 
 .toggle {
   position: relative;
-  width: 40px;
-  height: 22px;
+  width: 38px;
+  height: 21px;
+  flex-shrink: 0;
 }
 
 .toggle input { opacity: 0; width: 0; height: 0; }
@@ -187,7 +208,7 @@ body {
   position: absolute;
   inset: 0;
   background: var(--border);
-  border-radius: 22px;
+  border-radius: 21px;
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -195,8 +216,8 @@ body {
 .toggle-slider::before {
   content: '';
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   left: 3px;
   top: 3px;
   background: white;
@@ -205,63 +226,67 @@ body {
 }
 
 .toggle input:checked + .toggle-slider { background: var(--terracotta); }
-.toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(17px); }
 
 .assumptions-note {
-  margin-top: 16px;
-  font-size: 0.75rem;
+  margin-top: 14px;
+  font-size: 0.71rem;
   color: var(--label);
-  line-height: 1.5;
+  line-height: 1.55;
+  font-weight: 300;
 }
 
-.route-card {
+/* Results */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.route-result {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px 18px;
-  margin-bottom: 12px;
-  transition: box-shadow 0.15s;
 }
 
-.route-card:hover {
-  box-shadow: var(--shadow);
-}
-
-.route-card-title {
-  font-size: 0.75rem;
+.route-result-label {
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--label);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.route-card-total {
-  font-size: 2rem;
+.route-result-amount {
+  font-size: 2.6rem;
   font-weight: 700;
   color: var(--brown);
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.route-card-total span {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--brown-mid);
-}
-
-.route-card-breakdown {
-  margin-top: 10px;
-  font-size: 0.78rem;
+.route-result-amount.empty {
+  font-size: 0.83rem;
   color: var(--label);
-  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.route-result-breakdown {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--label);
+  line-height: 1.6;
+  font-weight: 300;
 }
 
 .winner-strip {
-  margin-top: 16px;
   border-radius: var(--radius);
   padding: 14px 18px;
-  font-size: 0.92rem;
-  font-weight: 600;
   display: none;
 }
 
@@ -280,13 +305,20 @@ body {
 }
 
 .winner-label {
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.65;
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.winner-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .input-row:focus-within {
@@ -304,8 +336,8 @@ body {
 
 @media (max-width: 480px) {
   .calc-subtitle { display: none; }
-  .calc-header { padding: 18px var(--pad-x); }
-  .inputs-col, .results-col { padding: 18px var(--pad-x); }
+  .calc-header { padding: 18px 20px; }
+  .inputs-col, .results-col { padding: 18px 20px; }
 }
   </style>
 </head>
@@ -344,20 +376,20 @@ body {
   </div>
 </div>
 
-<div class="input-group">
-  <label for="mpg">Van fuel economy</label>
-  <div class="input-row">
-    <input type="number" id="mpg" placeholder="30" min="1" step="1" />
-    <span class="input-suffix">MPG</span>
+<div class="field-pair">
+  <div class="input-group">
+    <label for="mpg">Fuel economy</label>
+    <div class="input-row">
+      <input type="number" id="mpg" placeholder="30" min="1" step="1" />
+      <span class="input-suffix">MPG</span>
+    </div>
   </div>
-</div>
-
-<div class="input-group">
-  <label for="diesel">Diesel price</label>
-  <div class="input-row">
-    <span class="input-prefix">£</span>
-    <input type="number" id="diesel" value="1.55" min="0.01" step="0.01" />
-    <span class="input-suffix">per litre</span>
+  <div class="input-group">
+    <label for="diesel">Diesel (£/ltr)</label>
+    <div class="input-row">
+      <span class="input-prefix">£</span>
+      <input type="number" id="diesel" value="1.55" min="0.01" step="0.01" />
+    </div>
   </div>
 </div>
 
@@ -380,25 +412,22 @@ body {
       <div class="results-col">
         <p class="section-label">Cost Comparison</p>
 
-<div class="route-card">
-  <div class="route-card-title">Direct Ferry</div>
-  <div class="route-card-total" id="result-spain">
-    <span>Enter ferry cost →</span>
-  </div>
-</div>
+        <div class="results-grid">
+          <div class="route-result">
+            <div class="route-result-label">Direct Ferry</div>
+            <div class="route-result-amount empty" id="result-spain">Enter ferry cost</div>
+          </div>
+          <div class="route-result">
+            <div class="route-result-label">Ferry + Drive</div>
+            <div class="route-result-amount empty" id="result-drive">Enter details</div>
+            <div class="route-result-breakdown" id="result-breakdown"></div>
+          </div>
+        </div>
 
-<div class="route-card">
-  <div class="route-card-title">Ferry + Drive</div>
-  <div class="route-card-total" id="result-drive">
-    <span>Enter details →</span>
-  </div>
-  <div class="route-card-breakdown" id="result-breakdown"></div>
-</div>
-
-<div class="winner-strip" id="winner-strip">
-  <span class="winner-label">Verdict</span>
-  <span id="winner-text"></span>
-</div>
+        <div class="winner-strip" id="winner-strip">
+          <span class="winner-label">Verdict</span>
+          <span class="winner-text" id="winner-text"></span>
+        </div>
       </div>
 
     </div>
@@ -432,9 +461,11 @@ body {
 
       const spainEl = document.getElementById('result-spain');
       if (spainFerry > 0) {
-        spainEl.innerHTML = fmt(spainFerry);
+        spainEl.className = 'route-result-amount';
+        spainEl.textContent = fmt(spainFerry);
       } else {
-        spainEl.innerHTML = '<span>Enter ferry cost →</span>';
+        spainEl.className = 'route-result-amount empty';
+        spainEl.textContent = 'Enter ferry cost';
       }
 
       const driveEl = document.getElementById('result-drive');
@@ -447,7 +478,8 @@ body {
         const tollCost = tolls ? TOLL_COST_GBP : 0;
         const driveTotal = franceFerry + fuelCost + tollCost;
 
-        driveEl.innerHTML = fmt(driveTotal);
+        driveEl.className = 'route-result-amount';
+        driveEl.textContent = fmt(driveTotal);
 
         let breakdown = `${fmt(franceFerry)} ferry + ${fmt(fuelCost)} fuel`;
         if (tolls) breakdown += ` + ${fmt(tollCost)} tolls`;
@@ -466,7 +498,8 @@ body {
           strip.className = 'winner-strip';
         }
       } else {
-        driveEl.innerHTML = '<span>Enter details →</span>';
+        driveEl.className = 'route-result-amount empty';
+        driveEl.textContent = 'Enter details';
         breakdownEl.textContent = '';
         document.getElementById('winner-strip').className = 'winner-strip';
       }
